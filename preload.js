@@ -22,6 +22,10 @@ function topPopup() {
 const SKIP_SEL = 'audio-element, .audio, .reply, .time, .time-inner, .reactions, .message-sign, .webpage, .bubble-name-first, .name, .peer-title, .reply-markup, .tgico, .custom-emoji';
 
 const adapter = {
+  // 译文字号（设置 → 行为 → 译文字号）各档是多少像素。Telegram 的正文是 16px（WhatsApp 是 14.2px），
+  // 所以这里的“标准”是 16px：译文不比正文小。“小”= 0.9.11 及以前的 13px
+  trFontPx: { s: 13, m: 16, l: 18, xl: 20 },
+
   // 页面现在停在哪：'chat' = 已登录（聊天界面在）；'login' = 停在登录界面（手机号 / 二维码 / 验证码 / 密码）；'' = 说不准
   // 只用来在账号栏上提醒“这个账号没登录”，认不出来就不提醒，不影响别的功能
   pageState() {
